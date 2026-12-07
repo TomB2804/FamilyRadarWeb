@@ -248,12 +248,20 @@ function renderList(list) {
     row.className = 'member';
     row.innerHTML = `<span class="dot" style="background:${colorFor(m.id)}"></span>
       <div class="mtext"><div class="mname ${stale ? 'muted' : ''}">${esc(m.name)}${m.id === state.id ? '  (du)' : ''}</div>
-      <div class="msub ${m.paused ? 'amber' : ''}">${subtitle(m)}</div></div><span class="chev">›</span>`;
+      <div class="msub ${m.paused ? 'amber' : ''}">${subtitle(m)}</div></div><button class="del" title="Entfernen">🗑</button>`;
     row.addEventListener('click', () => {
       if (typeof m.lat === 'number') { state.map.setView([m.lat, m.lon], 16); state.markers[m.id] && state.markers[m.id].openPopup(); }
     });
+    row.querySelector('.del').addEventListener('click', ev => { ev.stopPropagation(); removeMember(m); });
     el.appendChild(row);
   });
+}
+
+function removeMember(m) {
+  const self = m.id === state.id;
+  if (!confirm((self ? 'Deinen eigenen Pin' : '„' + m.name + '“') + ' für alle aus der Karte entfernen?')) return;
+  if (self) stopSharing(false);
+  remove(ref(db, `families/${state.code}/members/${m.id}`)).catch(e => banner('Entfernen fehlgeschlagen: ' + e.message));
 }
 
 function fitAll() {

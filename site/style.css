@@ -65,6 +65,8 @@ header {
 .msub { font-size: 12.5px; color: var(--muted); }
 .msub.amber { color: var(--amber); }
 .chev { color: var(--muted); font-size: 22px; }
+.del { background: none; color: var(--muted); font-size: 17px; padding: 8px 6px; border-radius: 8px; }
+.del:active { background: var(--line); }
 
 .controls { padding: 6px 12px 12px; }
 .row { display: flex; gap: 8px; margin-top: 8px; }

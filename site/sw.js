@@ -1,5 +1,5 @@
 // Cacht nur die App-Hülle, damit sie schnell startet. Standortdaten laufen live über Firebase.
-const CACHE = 'familyradar-v1';
+const CACHE = 'familyradar-v2';
 const SHELL = ['./', 'index.html', 'app.js', 'style.css', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
