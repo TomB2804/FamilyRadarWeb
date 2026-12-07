@@ -1,0 +1,91 @@
+:root {
+  --bg: #0a1a2e; --bg2: #0e2340; --card: #13273f; --line: #27425f;
+  --accent: #38bdf8; --amber: #fbbf24; --green: #4ade80; --text: #eaf2fb; --muted: #93a7be;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--text); overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.hidden { display: none !important; }
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.overlay { background: var(--bg); z-index: 1000; }
+
+/* Einrichtung */
+#setup { align-items: center; justify-content: center; padding: 20px; }
+.setupcard { width: 100%; max-width: 440px; }
+.logo img { width: 72px; height: 72px; border-radius: 18px; }
+.setupcard h1 { margin: 12px 0 4px; font-size: 28px; }
+.sub { color: var(--muted); margin: 0 0 16px; line-height: 1.4; }
+label { display: block; font-size: 12px; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin: 14px 0 6px; }
+input {
+  width: 100%; padding: 14px 16px; font-size: 17px; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; outline: none;
+}
+input:focus { border-color: var(--accent); }
+.hint { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 8px 2px; }
+.err { color: #fca5a5; font-size: 14px; min-height: 18px; }
+
+button { font-family: inherit; cursor: pointer; border: none; }
+.primary {
+  width: 100%; padding: 15px; margin-top: 10px; font-size: 17px; font-weight: 700;
+  color: var(--bg); background: var(--accent); border-radius: 14px;
+}
+.primary.amber { background: var(--amber); }
+
+/* App */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px; background: var(--bg2);
+}
+.brand { font-size: 19px; font-weight: 700; }
+.icon {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--card); color: var(--text);
+  font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+#info { font-style: italic; font-family: Georgia, serif; }
+.banner { background: var(--amber); color: var(--bg); font-weight: 600; font-size: 13px; padding: 9px 12px; text-align: center; }
+#map { flex: 1.7 1 0; min-height: 180px; background: #0c1b2e; }
+.leaflet-container { background: #0c1b2e; }
+.status { padding: 8px 16px 2px; font-size: 13px; color: var(--muted); }
+.status.on { color: var(--green); }
+
+.list { flex: 1 1 0; overflow-y: auto; padding: 4px 12px; }
+.empty { color: var(--muted); padding: 12px 6px; line-height: 1.4; }
+.member {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 8px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.mtext { flex: 1; min-width: 0; }
+.mname { font-size: 16px; font-weight: 700; }
+.mname.muted { color: var(--muted); }
+.msub { font-size: 12.5px; color: var(--muted); }
+.msub.amber { color: var(--amber); }
+.chev { color: var(--muted); font-size: 22px; }
+
+.controls { padding: 6px 12px 12px; }
+.row { display: flex; gap: 8px; margin-top: 8px; }
+.ghost {
+  flex: 1; padding: 12px; font-size: 14px; font-weight: 700; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+}
+
+/* Pins */
+.pinwrap { background: none; border: none; }
+.pin {
+  width: 40px; height: 40px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--c); border: 2.5px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+}
+.pin span { transform: rotate(45deg); color: #fff; font-weight: 800; font-size: 14px; }
+.pin.stale { opacity: .45; }
+
+/* Info */
+.infobody { overflow-y: auto; padding: 4px 18px 30px; }
+.infobody h2 { font-size: 15px; color: var(--accent); margin: 20px 0 6px; }
+.infobody p { line-height: 1.5; margin: 0 0 6px; }
+.infobody .muted { color: var(--muted); font-size: 13px; }
+.leaflet-popup-content b { color: #111; }
