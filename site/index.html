@@ -16,46 +16,71 @@
 </head>
 <body>
 
-<!-- Einrichtung -->
-<div id="setup" class="screen">
+<!-- ============ Einrichtung ============ -->
+<div id="setup" class="screen hidden">
   <div class="setupcard">
     <div class="logo"><img src="icons/icon-192.png" alt=""></div>
     <h1>FamilyRadar</h1>
-    <p class="sub">Seht euch gegenseitig auf einer Karte – nur innerhalb eurer Familie und nur, solange jeder teilt.</p>
+    <p class="sub">Eure Familie auf einer Karte – iPhone und Android gemeinsam. Jeder entscheidet selbst, ob er teilt.</p>
     <label>Dein Name</label>
-    <input id="name" type="text" placeholder="z. B. Luisa" autocomplete="off">
+    <input id="sName" type="text" placeholder="z. B. Papa, Luisa …" autocomplete="off">
     <label>Familien-Code</label>
-    <input id="code" type="text" placeholder="Code der Familie" autocomplete="off" autocapitalize="characters">
-    <p class="hint">Gib genau den Code ein, den ihr in der Familie nutzt (aus der FamilyRadar-App, „➕ Einladen“).</p>
-    <button id="go" class="primary">Los geht's</button>
-    <p id="setupMsg" class="err"></p>
+    <input id="sCode" type="text" placeholder="Code eurer Familie" autocomplete="off" autocapitalize="characters">
+    <button id="sNew" class="ghost small">🎲 Neue Familie gründen (Code erzeugen)</button>
+    <label>Telefonnummer <span class="opt">(freiwillig – zum Anrufen aus der Karte)</span></label>
+    <input id="sPhone" type="tel" placeholder="+49 …" autocomplete="tel">
+    <button id="sGo" class="primary">Los geht's</button>
+    <p id="sMsg" class="err"></p>
   </div>
 </div>
 
-<!-- Hauptansicht -->
+<!-- ============ Hauptansicht ============ -->
 <div id="app" class="screen hidden">
   <header>
-    <button id="info" class="icon" title="Info">i</button>
+    <button id="btnInfo" class="icon" title="Info">i</button>
     <span class="brand">FamilyRadar</span>
-    <button id="settings" class="icon" title="Einstellungen">⚙</button>
+    <img class="hlogo" src="icons/icon-192.png" alt="">
   </header>
+  <div id="sosBar" class="sosbar hidden"></div>
   <div id="banner" class="banner hidden"></div>
-  <div id="map"></div>
-  <div id="status" class="status"></div>
+
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="mapbtns">
+      <button id="btnMe" class="fab" title="Mich zeigen">◎</button>
+      <button id="btnFit" class="fab" title="Alle zeigen">⤢</button>
+    </div>
+  </div>
+
+  <div id="mine" class="mine"></div>
   <div id="list" class="list"></div>
+
   <div class="controls">
-    <button id="share" class="primary">📍 Meinen Standort teilen</button>
+    <button id="btnShare" class="primary">📡 Standort dauerhaft teilen</button>
     <div class="row">
-      <button id="fit" class="ghost">🧭 Alle</button>
-      <button id="invite" class="ghost">➕ Einladen</button>
+      <button id="btnStatus" class="ghost">💬 Status</button>
+      <button id="btnSos" class="sos">🆘 SOS</button>
+    </div>
+    <div class="row">
+      <button id="btnInvite" class="ghost">➕ Einladen</button>
+      <button id="btnSettings" class="ghost">⚙ Einstellungen</button>
     </div>
   </div>
 </div>
 
-<!-- Info -->
+<!-- ============ Info ============ -->
 <div id="infoScreen" class="screen hidden overlay">
-  <header><button id="infoBack" class="icon">←</button><span class="brand">Info</span><span style="width:36px"></span></header>
+  <header><button id="infoBack" class="icon">←</button><span class="brand">Info &amp; Hilfe</span><img class="hlogo" src="icons/icon-192.png" alt=""></header>
   <div class="infobody" id="infobody"></div>
+</div>
+
+<!-- ============ Dialog ============ -->
+<div id="modal" class="modal hidden">
+  <div class="sheet">
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <div class="mbtns" id="mBtns"></div>
+  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
