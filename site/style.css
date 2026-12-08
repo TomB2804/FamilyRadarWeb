@@ -163,3 +163,17 @@ header {
 table.about { border-collapse: collapse; margin: 4px 0 10px; font-size: 14px; }
 table.about td { padding: 3px 14px 3px 0; }
 table.about td:first-child { color: var(--muted); }
+
+/* ---------- SOS-Schieber & Countdown ---------- */
+.slider {
+  position: relative; height: 58px; margin: 16px 0 4px; border-radius: 30px;
+  background: #3b1220; border: 2px solid var(--red); overflow: hidden; touch-action: none; user-select: none;
+}
+.slabel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding-left: 46px; font-weight: 700; font-size: 14.5px; color: #fecaca; }
+.sthumb {
+  position: absolute; left: 3px; top: 3px; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.5); cursor: grab; touch-action: none;
+}
+.count { font-size: 72px; font-weight: 800; text-align: center; color: var(--red); margin: 6px 0; }

@@ -263,16 +263,53 @@ $('#btnSos').onclick = async () => {
     if (ok) update(myRef(), { sos: false }).catch(() => {});
     return;
   }
-  const ok = await confirmBox('🆘 SOS an die Familie senden?',
-    'Alle in eurer Familie sehen sofort einen <b>roten Alarm</b> mit deinem Standort.<br><br>' +
-    '<b>Bei echter Gefahr zusätzlich 112 anrufen!</b>', 'SOS senden', true);
-  if (!ok) return;
+  // Sicherung 1: Schieber ganz nach rechts ziehen
+  if (!(await sosSlider())) return;
+  // Sicherung 2: 5-Sekunden-Countdown mit Abbrechen
+  if (!(await sosCountdown(5))) { banner('SOS abgebrochen – es wurde nichts gesendet.', 3000); return; }
   if (!S.sharing) startSharing(true);
   ensureAuth().then(() => update(myRef(), { sos: true, sosTime: serverTimestamp(), name: S.name, phone: S.phone || '' }));
   navigator.geolocation.getCurrentPosition(p => onPos(p, true), () => {}, { enableHighAccuracy: true, timeout: 20000 });
   dialog('🆘 SOS gesendet', '<p>Deine Familie wurde alarmiert.</p><p><a class="call big" href="tel:112">📞 Notruf 112 anrufen</a></p>',
     [{ label: 'OK', value: true, cls: 'primary' }]);
 };
+
+function sosSlider() {
+  const p = dialog('🆘 SOS an die Familie',
+    '<p>Alle in eurer Familie sehen dann sofort einen <b>roten Alarm</b> mit deinem Standort.</p>' +
+    '<p class="muted">Es wird niemand automatisch angerufen.</p>' +
+    '<div class="slider" id="sosTrack"><div class="slabel">Zum Senden ganz nach rechts schieben ➜</div>' +
+    '<div class="sthumb" id="sosThumb">🆘</div></div>',
+    [{ label: 'Abbrechen', value: false }]);
+  const track = $('#sosTrack'), thumb = $('#sosThumb');
+  let startX = 0, x = 0, drag = false;
+  const max = () => track.clientWidth - thumb.offsetWidth - 6;
+  const set = v => { x = Math.max(0, Math.min(v, max())); thumb.style.transform = `translateX(${x}px)`; };
+  thumb.addEventListener('pointerdown', e => { drag = true; startX = e.clientX - x; thumb.setPointerCapture(e.pointerId); thumb.style.transition = 'none'; });
+  thumb.addEventListener('pointermove', e => { if (drag) set(e.clientX - startX); });
+  const end = () => {
+    if (!drag) return; drag = false;
+    if (x >= max() - 4) { $('#modal').classList.add('hidden'); resolveSlider(true); }
+    else { thumb.style.transition = 'transform .25s'; set(0); }
+  };
+  thumb.addEventListener('pointerup', end); thumb.addEventListener('pointercancel', end);
+  let resolveSlider;
+  return new Promise(res => { resolveSlider = res; p.then(v => res(v)); });
+}
+
+function sosCountdown(sec) {
+  return new Promise(res => {
+    let n = sec, done = false;
+    const p = dialog('🆘 SOS wird gesendet …',
+      `<div class="count" id="sosCount">${n}</div><p class="muted" style="text-align:center">Noch ${sec} Sekunden zum Abbrechen.</p>`,
+      [{ label: 'ABBRECHEN', value: false, cls: 'primary' }]);
+    const t = setInterval(() => {
+      n--; const el = $('#sosCount'); if (el) el.textContent = n;
+      if (n <= 0 && !done) { done = true; clearInterval(t); $('#modal').classList.add('hidden'); res(true); }
+    }, 1000);
+    p.then(() => { if (!done) { done = true; clearInterval(t); res(false); } });
+  });
+}
 
 // ---------------------------------------------------------------- Einladen & Einstellungen
 $('#btnInvite').onclick = () => {
@@ -512,7 +549,7 @@ const INFO = () => `
 • Wird die Seite geschlossen, sehen die anderen „zuletzt vor X Min.“ – beim nächsten Öffnen geht es automatisch weiter.</p>
 
 <h2>🆘 SOS</h2>
-<p>Löst bei allen in der Familie einen roten Alarm mit Standort aus (bei offener Seite mit Vibration). Mit „SOS beenden“ wieder aufheben. <b>Bei echter Gefahr immer zusätzlich 112 anrufen.</b> FamilyRadar ersetzt keinen Notruf.</p>
+<p><b>Dreifach gesichert:</b> Knopf antippen → Schieber ganz nach rechts ziehen → 5 Sekunden Countdown (jederzeit abbrechbar). Es wird <b>niemand automatisch angerufen</b>.</p><p>Löst bei allen in der Familie einen roten Alarm mit Standort aus (bei offener Seite mit Vibration). Mit „SOS beenden“ wieder aufheben. <b>Bei echter Gefahr immer zusätzlich 112 anrufen.</b> FamilyRadar ersetzt keinen Notruf.</p>
 
 <h2>💬 Status</h2>
 <p>Schnell mitteilen, was los ist: „Alles ok“, „Zuhause“, „Schule“, „Hol mich bitte ab“ …</p>
